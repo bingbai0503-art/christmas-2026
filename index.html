@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Holidays!! · 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#cc3848;color:#fff8ed;font-family:system-ui,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;position:relative;overflow:hidden;padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.art{position:relative;z-index:1;width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-20px;animation:fall linear infinite;opacity:.65}
+@keyframes fall{to{transform:translateY(110vh)}}button{font:inherit;color:#fff8ed;background:#a92c3b;border:1px solid #fff8ed88;border-radius:99px;padding:10px 22px;cursor:pointer}
+footer{z-index:2;text-align:center;padding-top:8px}dialog{border:0;border-radius:20px;padding:28px;background:#fff8ed;color:#a92c3b;text-align:center;max-width:85vw;line-height:1.8}
+dialog::backdrop{background:#0007}@media(prefers-reduced-motion:reduce){.flake{display:none}}
+</style>
+</head>
+<body>
+<main><div class="snow" aria-hidden="true"></div><img class="art" src="IMG_2539.jpeg" alt="Happy Holidays 圣诞原图"><footer><button id="gift">🎁 打开圣诞祝福</button></footer></main>
+<dialog id="wish"><h2>Merry Christmas!</h2><p>愿所有美好都如约而至。<br>愿你拥有温暖、快乐和闪闪发光的每一天。</p><button id="close">收下祝福 ♡</button></dialog>
+<script>
+const snow=document.querySelector('.snow');
+for(let i=0;i<45;i++){const f=document.createElement('span');f.className='flake';f.textContent='✦';f.style.cssText=`left:${Math.random()*100}%;font-size:${4+Math.random()*9}px;animation-duration:${8+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;snow.append(f)}
+document.querySelector('#gift').onclick=()=>location.href='card.html';
+document.querySelector('#close').onclick=()=>document.querySelector('#wish').close();
+</script>
+</body></html>
