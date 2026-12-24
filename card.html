@@ -26,7 +26,7 @@ const musicButton=document.createElement('button');
 musicButton.id='musicToggle';musicButton.textContent='♫ 开启音乐';
 musicButton.style.cssText='position:fixed;right:16px;top:16px;z-index:20;background:#a92c3b;color:#fff8ed;border:1px solid #fff8edaa;border-radius:99px;padding:9px 14px;font:inherit;cursor:pointer';
 document.body.appendChild(musicButton);
-let audioCtx=null,master=null,musicTimer=null,noteIndex=0;
+let audioCtx=null,master=null,musicTimer=null,noteIndex=Number(sessionStorage.getItem('xmasNote')||0);
 const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,440,523.25,659.25,523.25];
 function playBell(freq,when,duration=1.15){
  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
@@ -40,7 +40,7 @@ function playBell(freq,when,duration=1.15){
 }
 function startMusic(){
  if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.38;master.connect(audioCtx.destination)}
- audioCtx.resume();if(musicTimer)return;
+ audioCtx.resume();if(musicTimer)return;sessionStorage.setItem('xmasPlaying','1');
  musicButton.textContent='♫ 关闭音乐';
  const tick=()=>{const now=audioCtx.currentTime;playBell(melody[noteIndex%melody.length],now,.95);if(noteIndex%4===0)playBell(melody[(noteIndex+4)%melody.length]/2,now,.95);noteIndex++};
  tick();musicTimer=setInterval(tick,650);
@@ -50,7 +50,7 @@ function stopMusic(){
  if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);
  musicButton.textContent='♫ 开启音乐';
 }
-musicButton.addEventListener('click',()=>{if(musicTimer)stopMusic();else{if(master)master.gain.setTargetAtTime(.38,audioCtx.currentTime,.08);startMusic()}});
+setInterval(()=>sessionStorage.setItem('xmasNote',String(noteIndex)),500);\nwindow.addEventListener('pagehide',()=>sessionStorage.setItem('xmasNote',String(noteIndex)));\nif(sessionStorage.getItem('xmasPlaying')==='1'){musicButton.textContent='♫ 继续播放';musicButton.addEventListener('click',()=>startMusic(),{once:true});}\nmusicButton.addEventListener('click',()=>{if(musicTimer)stopMusic();else{if(master)master.gain.setTargetAtTime(.38,audioCtx.currentTime,.08);startMusic()}});
 
 const sparkles=document.getElementById('sparkles'),sparklePositions=[[5,14],[94,10],[98,65],[2,72],[12,95],[88,94],[48,0],[100,34],[0,38]];
 sparklePositions.forEach(([x,y],i)=>{const el=document.createElement('span');el.className='sparkle';el.textContent=i%3===0?'✦':'✧';el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--dur',(2.4+(i%4)*.7)+'s');el.style.setProperty('--delay',(-i*.43)+'s');sparkles.appendChild(el)});
