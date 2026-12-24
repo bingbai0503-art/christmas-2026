@@ -50,7 +50,10 @@ function stopMusic(){
  if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);
  musicButton.textContent='♫ 开启音乐';
 }
-setInterval(()=>sessionStorage.setItem('xmasNote',String(noteIndex)),500);\nwindow.addEventListener('pagehide',()=>sessionStorage.setItem('xmasNote',String(noteIndex)));\nif(sessionStorage.getItem('xmasPlaying')==='1'){musicButton.textContent='♫ 继续播放';musicButton.addEventListener('click',()=>startMusic(),{once:true});}\nmusicButton.addEventListener('click',()=>{if(musicTimer)stopMusic();else{if(master)master.gain.setTargetAtTime(.38,audioCtx.currentTime,.08);startMusic()}});
+setInterval(()=>sessionStorage.setItem('xmasNote',String(noteIndex)),500);
+window.addEventListener('pagehide',()=>sessionStorage.setItem('xmasNote',String(noteIndex)));
+if(sessionStorage.getItem('xmasPlaying')==='1'){musicButton.textContent='♫ 继续播放';}
+musicButton.addEventListener('click',()=>{if(musicTimer)stopMusic();else{if(master)master.gain.setTargetAtTime(.38,audioCtx.currentTime,.08);startMusic()}});
 
 const sparkles=document.getElementById('sparkles'),sparklePositions=[[5,14],[94,10],[98,65],[2,72],[12,95],[88,94],[48,0],[100,34],[0,38]];
 sparklePositions.forEach(([x,y],i)=>{const el=document.createElement('span');el.className='sparkle';el.textContent=i%3===0?'✦':'✧';el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--dur',(2.4+(i%4)*.7)+'s');el.style.setProperty('--delay',(-i*.43)+'s');sparkles.appendChild(el)});

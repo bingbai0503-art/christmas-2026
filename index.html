@@ -45,7 +45,10 @@ function startMusic(){
  tick();musicTimer=setInterval(tick,650);
 }
 function stopMusic(){sessionStorage.setItem('xmasPlaying','0');if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);musicButton.textContent='♫ 开启音乐'}
-setInterval(()=>sessionStorage.setItem('xmasNote',String(noteIndex)),500);\nwindow.addEventListener('pagehide',()=>sessionStorage.setItem('xmasNote',String(noteIndex)));\nif(sessionStorage.getItem('xmasPlaying')==='1'){musicButton.textContent='♫ 继续播放';musicButton.addEventListener('click',()=>startMusic(),{once:true});}\nmusicButton.addEventListener('click',()=>{if(musicTimer)stopMusic();else{if(master)master.gain.setTargetAtTime(.42,audioCtx.currentTime,.08);startMusic()}});
+setInterval(()=>sessionStorage.setItem('xmasNote',String(noteIndex)),500);
+window.addEventListener('pagehide',()=>sessionStorage.setItem('xmasNote',String(noteIndex)));
+if(sessionStorage.getItem('xmasPlaying')==='1'){musicButton.textContent='♫ 继续播放';}
+musicButton.addEventListener('click',()=>{if(musicTimer){stopMusic();}else{if(master)master.gain.setTargetAtTime(.42,audioCtx.currentTime,.08);startMusic();}});
 
 const snow=document.querySelector('.snow');
 for(let i=0;i<45;i++){const f=document.createElement('span');f.className='flake';f.textContent='✦';f.style.cssText=`left:${Math.random()*100}%;font-size:${4+Math.random()*9}px;animation-duration:${8+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;snow.append(f)}
