@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Card</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#ca3747;color:#fff5e8;font-family:system-ui;display:grid;place-items:center;padding:24px;text-align:center}
+main{width:min(90vw,650px)}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid #fff9;border-radius:30px;padding:10px 20px}
+.scene{perspective:1800px;margin:24px auto;width:min(100%,650px);aspect-ratio:1536/1024;position:relative;transform-origin:50% 55%;isolation:isolate;animation:cardFloat 5.8s ease-in-out infinite}
+.inside,.cover{position:absolute;inset:0;border-radius:0;box-shadow:0 12px 35px #55121e55}.inside{background:#fff5e8;color:#526c70;display:flex;flex-direction:column;justify-content:center;padding:7%;overflow:auto;border-radius:4px}
+.inside h1{font-size:clamp(18px,5vw,38px);margin:0 0 10px}.inside p{font-size:clamp(12px,3vw,19px);line-height:1.7;margin:0}
+.cover{padding:0;border:0;transform-origin:left center;transition:transform 1s ease;backface-visibility:hidden;overflow:hidden;z-index:2;box-shadow:none}
+.cover img{width:100%;height:100%;object-fit:contain;display:block;background:#ca3747}.open .cover{transform:rotateY(-180deg);pointer-events:none}
+.cover::after{content:"";position:absolute;top:-35%;bottom:-35%;left:-70%;width:38%;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 35%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.06) 65%,transparent 100%);transform:skewX(-18deg);animation:coverShine 7.5s ease-in-out infinite}
+.sparkles{position:absolute;inset:-5%;z-index:4;pointer-events:none;overflow:visible}.sparkle{position:absolute;color:#ffe28a;font-size:clamp(12px,2.2vw,22px);line-height:1;text-shadow:0 0 10px rgba(255,232,170,.55);animation:twinkle var(--dur,3s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.snow-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff7ec;opacity:.8;box-shadow:0 0 8px #fff7ec;animation:snowDrift var(--dur,7s) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-.12deg)}50%{transform:translateY(-8px) rotate(.12deg)}}
+@keyframes coverShine{0%,58%{left:-70%;opacity:0}65%{opacity:.9}82%{left:135%;opacity:0}100%{left:135%;opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.72) rotate(-12deg)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
+@keyframes snowDrift{0%{transform:translate3d(0,-18px,0);opacity:0}15%{opacity:.8}85%{opacity:.7}100%{transform:translate3d(18px,90px,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.scene,.cover::after,.sparkle,.snow-dot{animation:none!important}.cover{transition:none}}
+</style></head>
+<body><main><span>Christmas · 2026</span><div class="scene" id="scene"><div class="sparkles" aria-hidden="true" id="sparkles"></div><div class="inside"><h1>Merry Christmas!</h1><p>愿所有美好都如约而至。<br>愿你拥有温暖、快乐和闪闪发光的每一天。<br><br>♡ Christmas 2026</p></div><button class="cover" id="cover" aria-label="打开贺卡"><img src="cover.jpeg" alt="圣诞贺卡封面原图"></button></div><button id="toggle" aria-expanded="false">打开贺卡 ♡</button></main>
+<script>
+const sparkles=document.getElementById('sparkles'),sparklePositions=[[5,14],[94,10],[98,65],[2,72],[12,95],[88,94],[48,0],[100,34],[0,38]];
+sparklePositions.forEach(([x,y],i)=>{const el=document.createElement('span');el.className='sparkle';el.textContent=i%3===0?'✦':'✧';el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--dur',(2.4+(i%4)*.7)+'s');el.style.setProperty('--delay',(-i*.43)+'s');sparkles.appendChild(el)});
+for(let i=0;i<13;i++){const dot=document.createElement('i');dot.className='snow-dot';dot.style.left=((i*37)%100)+'%';dot.style.top=(-10-(i%4)*13)+'px';dot.style.setProperty('--dur',(6+(i%5)*1.4)+'s');dot.style.setProperty('--delay',(-i*1.1)+'s');sparkles.appendChild(dot)}
+const scene=document.getElementById('scene'),toggle=document.getElementById('toggle');
+function flip(){let open=scene.classList.toggle('open');toggle.textContent=open?'合上贺卡':'打开贺卡 ♡';toggle.setAttribute('aria-expanded',open)}
+toggle.onclick=flip;document.getElementById('cover').onclick=flip;
+</script></body></html>
