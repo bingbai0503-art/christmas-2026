@@ -19,37 +19,6 @@ dialog::backdrop{background:#0007}@media(prefers-reduced-motion:reduce){.flake{d
 <dialog id="wish"><h2>Merry Christmas!</h2><p>愿所有美好都如约而至。<br>愿你拥有温暖、快乐和闪闪发光的每一天。</p><button id="close">收下祝福 ♡</button></dialog>
 <script>
 
-// Original synthesized Christmas-style BGM. Browsers require a user gesture before audio starts.
-const musicButton=document.createElement('button');
-musicButton.id='musicToggle';musicButton.textContent='♫ 开启音乐';
-musicButton.style.cssText='position:fixed;right:16px;top:16px;z-index:10;background:#a92c3b;color:#fff8ed;border:1px solid #fff8edaa;border-radius:99px;padding:9px 14px;font:inherit;cursor:pointer';
-document.body.appendChild(musicButton);
-let audioCtx=null,master=null,musicTimer=null,noteIndex=Number(sessionStorage.getItem('xmasNote')||0);
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,440,523.25,659.25,523.25];
-function playBell(freq,when,duration=1.15){
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
- osc.type='sine';osc.frequency.setValueAtTime(freq,when);
- gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(.075,when+.025);
- gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
- osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.03);
- const overtone=audioCtx.createOscillator(),og=audioCtx.createGain();
- overtone.type='sine';overtone.frequency.setValueAtTime(freq*2.01,when);
- og.gain.setValueAtTime(.0001,when);og.gain.exponentialRampToValueAtTime(.018,when+.02);og.gain.exponentialRampToValueAtTime(.0001,when+duration*.65);
- overtone.connect(og);og.connect(master);overtone.start(when);overtone.stop(when+duration);
-}
-function startMusic(){
- if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.42;master.connect(audioCtx.destination)}
- audioCtx.resume();if(musicTimer)return;sessionStorage.setItem('xmasPlaying','1');
- musicButton.textContent='♫ 关闭音乐';
- const tick=()=>{const now=audioCtx.currentTime;playBell(melody[noteIndex%melody.length],now,.95);if(noteIndex%4===0)playBell(melody[(noteIndex+4)%melody.length]/2,now,.95);noteIndex++};
- tick();musicTimer=setInterval(tick,650);
-}
-function stopMusic(){sessionStorage.setItem('xmasPlaying','0');if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);musicButton.textContent='♫ 开启音乐'}
-setInterval(()=>sessionStorage.setItem('xmasNote',String(noteIndex)),500);
-window.addEventListener('pagehide',()=>sessionStorage.setItem('xmasNote',String(noteIndex)));
-if(sessionStorage.getItem('xmasPlaying')==='1'){musicButton.textContent='♫ 继续播放';}
-musicButton.addEventListener('click',()=>{if(musicTimer){stopMusic();}else{if(master)master.gain.setTargetAtTime(.42,audioCtx.currentTime,.08);startMusic();}});
-
 const snow=document.querySelector('.snow');
 for(let i=0;i<45;i++){const f=document.createElement('span');f.className='flake';f.textContent='✦';f.style.cssText=`left:${Math.random()*100}%;font-size:${4+Math.random()*9}px;animation-duration:${8+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;snow.append(f)}
 document.querySelector('#gift').onclick=()=>location.href='card.html';
