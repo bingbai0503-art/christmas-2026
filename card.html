@@ -5,8 +5,8 @@
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#ca3747;color:#fff5e8;font-family:system-ui;display:grid;place-items:center;padding:24px;text-align:center}
 main{width:min(90vw,650px)}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid #fff9;border-radius:30px;padding:10px 20px}
 .scene{perspective:1800px;margin:24px auto;width:min(100%,650px);aspect-ratio:1536/1024;position:relative;transform-origin:50% 55%;isolation:isolate;animation:cardFloat 5.8s ease-in-out infinite}
-.inside,.cover{position:absolute;inset:0;border-radius:0;box-shadow:0 12px 35px #55121e55}.inside{background:#fff5e8;color:#526c70;display:flex;flex-direction:column;justify-content:center;padding:7%;overflow:auto;border-radius:4px}
-.inside h1{font-size:clamp(18px,5vw,38px);margin:0 0 10px}.inside p{font-size:clamp(12px,3vw,19px);line-height:1.7;margin:0}
+.inside,.cover{position:absolute;inset:0;border-radius:0;box-shadow:0 12px 35px #55121e55}.inside{background:#fff8ec;color:#526c70;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:5.5%;overflow-y:auto;overflow-x:hidden;border-radius:4px;scrollbar-width:thin;scrollbar-color:#c7b9a2 transparent}
+.letter-meta{font-size:clamp(9px,1.45vw,12px);letter-spacing:.04em;color:#9b927f;margin:0 0 10px;line-height:1.6}.inside h1{font-family:Georgia,serif;font-size:clamp(17px,3.1vw,25px);font-weight:500;text-align:center;margin:0 0 13px;color:#526c70}.inside p{font-size:clamp(10px,1.65vw,14px);line-height:1.75;white-space:pre-line;margin:0;overflow-wrap:anywhere}.letter-sign{font-size:clamp(10px,1.6vw,13px);text-align:right;margin-top:12px;color:#7d8c82}@media(max-width:600px){.scene{min-height:66vh;aspect-ratio:auto}.inside{padding:7%}.inside p{font-size:12px;line-height:1.65}.letter-meta{font-size:10px}}
 .cover{padding:0;border:0;transform-origin:left center;transition:transform 1s ease;backface-visibility:hidden;overflow:hidden;z-index:2;box-shadow:none}
 .cover img{width:100%;height:100%;object-fit:contain;display:block;background:#ca3747}.open .cover{transform:rotateY(-180deg);pointer-events:none}
 .cover::after{content:"";position:absolute;top:-35%;bottom:-35%;left:-70%;width:38%;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 35%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.06) 65%,transparent 100%);transform:skewX(-18deg);animation:coverShine 7.5s ease-in-out infinite}
@@ -18,7 +18,37 @@ main{width:min(90vw,650px)}a{color:inherit}button{font:inherit;cursor:pointer;co
 @keyframes snowDrift{0%{transform:translate3d(0,-18px,0);opacity:0}15%{opacity:.8}85%{opacity:.7}100%{transform:translate3d(18px,90px,0);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scene,.cover::after,.sparkle,.snow-dot{animation:none!important}.cover{transition:none}}
 </style></head>
-<body><main><span>Christmas · 2026</span><div class="scene" id="scene"><div class="sparkles" aria-hidden="true" id="sparkles"></div><div class="inside"><h1>Merry Christmas!</h1><p>愿所有美好都如约而至。<br>愿你拥有温暖、快乐和闪闪发光的每一天。<br><br>♡ Christmas 2026</p></div><button class="cover" id="cover" aria-label="打开贺卡"><img src="cover.jpeg" alt="圣诞贺卡封面原图"></button></div><button id="toggle" aria-expanded="false">打开贺卡 ♡</button></main>
+<body><main><span>Christmas · 2026</span><div class="scene" id="scene"><div class="sparkles" aria-hidden="true" id="sparkles"></div><div class="inside">
+<div class="letter-meta">2026年12月24日　云南　晴<br>窗外有秋天的颜色</div>
+<h1>戴斌，展信佳。</h1>
+<p>今年的冬天 好像格外温暖
+午休后去散步
+学生叽叽喳喳的
+迎面走来的学生 戴了一顶红色圣诞帽
+帽子上摇晃的毛绒小球 像会说话
+Merry Christmas
+噢 原来今天已经是圣诞了
+
+我已经收到你提前送来的圣诞礼物 
+非常喜欢
+
+和小白在一起的日子 很开心
+这么一想 每一天都不普通
+从一声“唉 戴斌”里
+你能听懂 我其实是想说 色色
+我叽里咕噜 说一些听不懂的话
+你也不会生气
+我是许了什么愿呢
+才让这个梦 实现了
+
+请原谅我的唐突和笨拙
+想说的话有很多很多
+到了嘴边
+只会变成“戴斌”
+
+那么戴斌谢谢你 出现在我的生活里</p>
+<div class="letter-sign">—— 小白</div>
+</div><button class="cover" id="cover" aria-label="打开贺卡"><img src="cover.jpeg" alt="圣诞贺卡封面原图"></button></div><button id="toggle" aria-expanded="false">打开贺卡 ♡</button></main>
 <script>
 
 const sparkles=document.getElementById('sparkles'),sparklePositions=[[5,14],[94,10],[98,65],[2,72],[12,95],[88,94],[48,0],[100,34],[0,38]];
